@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff panel | FCUB Convocation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="admin">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../"><img src="../logo.png" alt="FCUB"><span><b>First Capital University of Bangladesh</b><small>Convocation staff panel</small></span></a>
+  <a class="ghostbtn" href="../registration/">Graduate sign in</a>
+</div></header>
+
+<main class="authmain">
+  <section id="a-login" class="view">
+    <div class="authcard">
+      <img class="alogo" src="../logo.png" alt="FCUB">
+      <div class="aeyebrow">University staff</div>
+      <h1>Staff sign in</h1>
+      <p class="asub">Use your staff e-mail or mobile number and password.</p>
+      <form id="f-admin" novalidate>
+        <div class="af"><label class="lbl" for="ad-id">E-mail or mobile</label><span class="inp"><input id="ad-id" type="text" autocomplete="username" maxlength="100"></span></div>
+        <div class="af"><label class="lbl" for="ad-pw">Password</label><span class="inp"><input id="ad-pw" type="password" autocomplete="current-password" maxlength="128"></span></div>
+        <p class="amsg" id="m-admin" role="alert"></p>
+        <button class="gobtn" type="submit" id="ad-btn"><span>Sign in</span><i class="circ">→</i></button>
+      </form>
+    </div>
+  </section>
+
+  <section id="a-panel" class="view" hidden>
+    <div class="admwrap">
+      <div class="dhead"><div><h1 style="font-size:28px">Registrations</h1><p class="uinfo" id="a-who"></p></div>
+        <div class="dright"><a class="ghostbtn" id="a-export" href="/api/admin/export">Download CSV</a><button class="ghostbtn" id="a-logout" type="button">Sign out</button></div></div>
+      <div class="tiles" id="a-tiles"></div>
+      <div class="toolbar">
+        <select id="a-status" aria-label="Status"><option value="">All</option><option value="submitted">Pending verification</option><option value="confirmed">Confirmed</option><option value="rejected">Needs changes</option><option value="draft">Not submitted</option></select>
+        <input id="a-q" type="search" placeholder="Search name, roll, mobile, e-mail, ref, TrxID" maxlength="60">
+      </div>
+      <div class="tablewrap"><table class="tbl"><thead><tr><th>Ref</th><th>Name</th><th>Roll</th><th>Batch</th><th>Paid by</th><th>TrxID</th><th>Amount</th><th>Status</th></tr></thead><tbody id="a-rows"></tbody></table></div>
+      <p class="uinfo" id="a-count"></p>
+      <div class="pager"><button class="ghostbtn" id="a-prev" type="button">← Previous</button><button class="ghostbtn" id="a-next" type="button">Next →</button></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="a-dlg">
+  <div class="dlgbody">
+    <button class="dlgx" id="a-close" type="button" aria-label="Close">×</button>
+    <div class="dlghead"><img id="a-photo" alt="Photo" width="120" height="150"><div><h2 id="a-name"></h2><span class="badge" id="a-badge"></span><dl class="kv" id="a-kv"></dl></div></div>
+    <div class="dlgact">
+      <label class="lbl" for="a-note">Reason (needed to reject; sent to the graduate)</label>
+      <input class="plain" id="a-note" maxlength="300">
+      <p class="amsg" id="m-act" role="alert"></p>
+      <div class="actbtns">
+        <button class="gobtn smallbtn ok" id="a-confirm" type="button">Confirm payment</button>
+        <button class="gobtn smallbtn bad" id="a-reject" type="button">Reject / ask to fix</button>
+        <button class="ghostbtn" id="a-pending" type="button">Mark pending</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="../config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
